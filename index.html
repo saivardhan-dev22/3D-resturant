@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Restaurant</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #fff5ec, #ffe1c4);
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 10px;
+    }
+
+    header h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .menu {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 18px 35px rgba(0,0,0,0.2);
+    }
+
+    .emoji {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin: 10px 0 20px;
+      font-size: 20px;
+    }
+
+    .card button {
+      background: linear-gradient(135deg, #ff7a18, #ff3d00);
+      border: none;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 25px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .card button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #ff3d00, #ff7a18);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍽️ Smart Restaurant</h1>
+  <p>Scan • Select • Experience food in 3D</p>
+</header>
+
+<section class="menu">
+
+  <div class="card">
+    <div class="emoji">🍕</div>
+    <h3>Pizza</h3>
+    <button onclick="open3D('pizza')">View in 3D</button>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🥪</div>
+    <h3>Sandwich</h3>
+    <button onclick="open3D('sandwich')">View in 3D</button>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🍚</div>
+    <h3>Biryani</h3>
+    <button onclick="open3D('biryani')">View in 3D</button>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🍛</div>
+    <h3>Indian Thali</h3>
+    <button onclick="open3D('thali')">View in 3D</button>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🍰</div>
+    <h3>Red Velvet Cake</h3>
+    <button onclick="open3D('cake')">View in 3D</button>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Smart Restaurant • 3D Menu Experience
+</footer>
+
+<script>
+  function open3D(item) {
+    window.location.href = `viewer.html?item=${item}`;
+  }
+</script>
+
+</body>
+</html>
